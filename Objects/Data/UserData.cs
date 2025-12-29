@@ -1,0 +1,14 @@
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace QuizGameMG.Objects.Data
+{
+    internal class UserData
+    {
+        public string CultureName;
+        public int Record;
+    }
+}

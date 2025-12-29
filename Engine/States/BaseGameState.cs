@@ -107,6 +107,7 @@ namespace QuizGameMG.Engine.States
 #endif
 
                 gameObject.Render(spriteBatch);
+
             }
         }
     }

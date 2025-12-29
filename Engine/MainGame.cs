@@ -36,8 +36,8 @@ namespace QuizGameMG.Engine
 
         protected override void Initialize()
         {
-            graphics.PreferredBackBufferWidth = 1280;
-            graphics.PreferredBackBufferHeight = 720;
+            graphics.PreferredBackBufferWidth = _designedResolutionWidth;
+            graphics.PreferredBackBufferHeight = _designedResolutionHeight;
             graphics.IsFullScreen = false;
             graphics.SynchronizeWithVerticalRetrace = false;
             graphics.ApplyChanges();
@@ -61,7 +61,7 @@ namespace QuizGameMG.Engine
             }
             else //verical lines
             {
-                scale = _designedResolutionHeight  / (float)_renderScaleRectangle.Height;
+                scale = _designedResolutionHeight / (float)_renderScaleRectangle.Height;
             }
 
             return new Vector2(pos.X * scale, pos.Y * scale);

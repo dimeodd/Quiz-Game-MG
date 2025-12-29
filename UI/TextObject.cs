@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Objects
+namespace QuizGameMG.UI
 {
     internal class TextObject : BaseTextObject
     {

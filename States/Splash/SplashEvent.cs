@@ -12,6 +12,8 @@ namespace QuizGameMG.States.Splash
     {
         public class SelectDown : SplashEvent;
         public class SelectUp : SplashEvent;
+        public class SelectRight : SplashEvent;
+        public class SelectLeft : SplashEvent;
 
         internal class Click : BaseGameStateEvent { }
     }

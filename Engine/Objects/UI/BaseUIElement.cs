@@ -15,6 +15,8 @@ namespace QuizGameMG.Engine.Objects.UI
         private List<BaseUIElement> _childrens = new List<BaseUIElement>();
         private int _width, _height;
 
+        public bool Enabled { get; set; } = true;
+
         public override Vector2 Position
         {
             set
@@ -41,29 +43,18 @@ namespace QuizGameMG.Engine.Objects.UI
             AddBoundingBox(new BoundingBox(new Vector2(), width, height));
         }
 
-        public BaseUIElement(Texture2D texture) : this(texture.Width, texture.Height)
-        {
-            _texture = texture;
-        }
-
         public virtual void Select() { }
         public virtual void Unselect() { }
 
 
-        public event EventHandler OnClick;
         public event EventHandler OnMouseEnter;
         public event EventHandler OnMouseLeave;
-
-        public void PerformClick()
-        {
-            OnClick?.Invoke(this, EventArgs.Empty);
-        }
 
         public void AddChildren(BaseUIElement element)
         {
             element._parent = this;
             element.Position += Position;
-            element.zIndex++;
+            element.zIndex = zIndex + 1;
             _childrens.Add(element);
 
             _childrens.Sort((x, y) => x.zIndex.CompareTo(y.zIndex));
@@ -93,7 +84,7 @@ namespace QuizGameMG.Engine.Objects.UI
             BaseUIElement element = null;
             pointCollisions.DetectCollisions(pos, x =>
             {
-                if (element == null)
+                if (element == null && x.Enabled)
                     element = x.GetElementFromPos(pos);
             });
 
@@ -105,15 +96,10 @@ namespace QuizGameMG.Engine.Objects.UI
 
         public override void Render(SpriteBatch spriteBatch)
         {
-            if (_texture == null)
-            {
-                _texture = CreateEmptyTexture(spriteBatch.GraphicsDevice);
-            }
-            spriteBatch.Draw(_texture, new Rectangle((int)Position.X, (int)Position.Y, _width, _height), Color.White);
-
             foreach (var element in _childrens)
             {
-                element.Render(spriteBatch);
+                if (element.Enabled)
+                    element.Render(spriteBatch);
             }
         }
     }

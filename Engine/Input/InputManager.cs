@@ -10,6 +10,7 @@ namespace QuizGameMG.Engine.Input
         public InputManager(BaseInputMapper inputMapper)
         {
             _inputMapper = inputMapper;
+            inputMapper.UpdateTemp(Keyboard.GetState(), Mouse.GetState(), GamePad.GetState(0));
         }
 
         public void GetCommands(Action<BaseInputCommand> actOnState)

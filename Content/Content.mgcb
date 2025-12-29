@@ -13,6 +13,18 @@
 
 #---------------------------------- Content ---------------------------------#
 
+#begin ../Assets/png/button_square.png
+/importer:TextureImporter
+/processor:TextureProcessor
+/processorParam:ColorKeyColor=255,0,255,255
+/processorParam:ColorKeyEnabled=True
+/processorParam:GenerateMipmaps=False
+/processorParam:PremultiplyAlpha=True
+/processorParam:ResizeToPowerOfTwo=False
+/processorParam:MakeSquare=False
+/processorParam:TextureFormat=Color
+/build:../Assets/png/button_square.png;images/button_square.png
+
 #begin ../Assets/png/button1.png
 /importer:TextureImporter
 /processor:TextureProcessor
@@ -25,7 +37,14 @@
 /processorParam:TextureFormat=Color
 /build:../Assets/png/button1.png;images/button1.png
 
-#begin fonts/menu14.spritefont
+#begin fonts/letters.spritefont
+/importer:FontDescriptionImporter
+/processor:FontDescriptionProcessor
+/processorParam:PremultiplyAlpha=True
+/processorParam:TextureFormat=Compressed
+/build:fonts/letters.spritefont
+
+#begin fonts/menuFont.spritefont
 /importer:FontDescriptionImporter
 /processor:FontDescriptionProcessor
 /processorParam:PremultiplyAlpha=True
