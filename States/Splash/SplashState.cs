@@ -1,0 +1,172 @@
+﻿using QuizGameMG.Engine.Input;
+using QuizGameMG.Engine.Objects.UI;
+using QuizGameMG.Engine.States;
+using QuizGameMG.Objects;
+using System;
+using System.Collections.Generic;
+using System.Globalization;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+using System.Xml.Linq;
+
+namespace QuizGameMG.States.Splash
+{
+    internal class SplashState : BaseGameState
+    {
+        private const string ButtonTexture = "images/button1";
+        private const string Font14 = "fonts/menuFont";
+
+        private BaseUIElement _UI;
+        private TextObject _debugText;
+        private BaseUIElement _currentButton;
+
+        public override void LoadContent()
+        {
+            Resources.Resources.Culture = CultureInfo.InvariantCulture;
+
+            _debugText = new TextObject(LoadFont(Font14));
+            _debugText.zIndex = 200;
+            AddGameObject(_debugText);
+
+            _UI = new BaseUIElement(200, 400);
+            _UI.Position = new Vector2(50, 50);
+            AddGameObject(_UI);
+            _UI.OnObjectChanged += _ui_OnObjectChanged;
+
+
+            var buttonTexture = LoadTexture(ButtonTexture);
+            var offset = 10;
+            var posY = buttonTexture.Height + offset;
+
+            var button1 = new Button(buttonTexture, LoadFont(Font14));
+            button1.Position = new Vector2(10, offset);
+            button1.Text = Resources.Resources.contunue;
+            button1.OnClick += (x, e) => Continue();
+            button1.OnObjectChanged += _button_OnObjectChanged;
+
+            var button2 = new Button(buttonTexture, LoadFont(Font14));
+            button2.Position = new Vector2(10, offset + posY);
+            button2.Text = Resources.Resources.new_game;
+            button2.OnClick += (x, e) => NewGame();
+            button2.OnObjectChanged += _button_OnObjectChanged;
+
+            var button3 = new Button(buttonTexture, LoadFont(Font14));
+            button3.Position = new Vector2(10, offset + posY * 2);
+            button3.Text = Resources.Resources.quit;
+            button3.OnClick += (x, e) => this.NotifyEvent(new BaseGameStateEvent.GameQuit());
+            button3.OnObjectChanged += _button_OnObjectChanged;
+
+            button1.UpButton = button3;
+            button1.DownButton = button2;
+            button2.UpButton = button1;
+            button2.DownButton = button3;
+            button3.UpButton = button2;
+            button3.DownButton = button1;
+            button3.OnObjectChanged += _button_OnObjectChanged;
+            _UI.AddChildrens(new[] { button1, button2, button3 });
+
+            _currentButton = button1;
+            button1.Select();
+        }
+
+        private void _ui_OnObjectChanged(object sender, BaseGameStateEvent e)
+        {
+            var ui = sender as BaseUIElement;
+            switch (e)
+            {
+                case SplashEvent.SelectUp:
+                case SplashEvent.SelectDown:
+                    var button = ui.Childrens[0];
+                    SelectButton(button);
+                    break;
+            }
+        }
+
+        private void _button_OnObjectChanged(object sender, BaseGameStateEvent e)
+        {
+            var button = sender as Button;
+            switch (e)
+            {
+                case SplashEvent.Click:
+                    button.PerformClick();
+                    break;
+
+                case SplashEvent.SelectUp:
+                    var upButton = button.UpButton;
+                    SelectButton(upButton);
+                    break;
+
+                case SplashEvent.SelectDown:
+                    var downButton = button.DownButton;
+                    SelectButton(downButton);
+                    break;
+            }
+        }
+
+        private void SelectButton(BaseUIElement button)
+        {
+            if (button != _currentButton)
+            {
+                _currentButton?.Unselect();
+                _currentButton = button;
+                _currentButton?.Select();
+            }
+        }
+
+        public override void HandleInput(GameTime gameTime)
+        {
+            InputManager.GetCommands(x =>
+            {
+                if (x is SplashCommand.MoveDown)
+                {
+                    _currentButton?.SendEvent(new SplashEvent.SelectDown());
+                    if (_currentButton == null)
+                        SelectButton(_UI.Childrens[0]);
+                }
+                else if (x is SplashCommand.MoveUp)
+                {
+                    _currentButton?.SendEvent(new SplashEvent.SelectUp());
+                    if (_currentButton == null)
+                        SelectButton(_UI.Childrens[0]);
+                }
+
+                if (x is SplashCommand.Select)
+                {
+                    _currentButton?.PerformClick();
+                }
+
+                if (x is BaseInputCommand.MouseMoveEvent e)
+                {
+                    _debugText.Text = e.Position.ToString();
+                    _debugText.Position = e.Position;
+
+                    var element = _UI.GetElementFromPos(e.Position);
+                    SelectButton(element);
+                }
+
+                if (x is BaseInputCommand.MouseClickEvent c)
+                {
+                    var element = _UI.GetElementFromPos(c.Position);
+                    SelectButton(element);
+                    element?.SendEvent(new SplashEvent.Click());
+                }
+            });
+        }
+
+        protected override void SetInputManager()
+        {
+            InputManager = new InputManager(new SplashMapper());
+        }
+
+
+        private void NewGame()
+        {
+
+        }
+        private void Continue()
+        {
+
+        }
+    }
+}

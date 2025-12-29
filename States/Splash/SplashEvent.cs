@@ -1,0 +1,18 @@
+﻿using QuizGameMG.Engine.States;
+using QuizGameMG.Objects;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace QuizGameMG.States.Splash
+{
+    internal class SplashEvent : BaseGameStateEvent
+    {
+        public class SelectDown : SplashEvent;
+        public class SelectUp : SplashEvent;
+
+        internal class Click : BaseGameStateEvent { }
+    }
+}

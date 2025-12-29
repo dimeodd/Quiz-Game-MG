@@ -1,0 +1,81 @@
+﻿using Microsoft.Xna.Framework.Input;
+using QuizGameMG.Engine;
+using QuizGameMG.Engine.Input;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Text;
+using System.Threading.Tasks;
+
+namespace QuizGameMG.States.Splash
+{
+    internal class SplashMapper : BaseInputMapper
+    {
+        public override IEnumerable<BaseInputCommand> GetGamepadState(GamePadState state)
+        {
+            var commands = new List<BaseInputCommand>();
+            if (IsPressed(state, Buttons.DPadUp))
+            {
+                commands.Add(new SplashCommand.MoveUp());
+            }
+
+            if (IsPressed(state, Buttons.DPadDown))
+            {
+                commands.Add(new SplashCommand.MoveDown());
+            }
+           
+            if (IsPressed(state, Buttons.A))
+            {
+                commands.Add(new SplashCommand.Select());
+            }
+
+            return commands;
+        }
+
+        public override IEnumerable<BaseInputCommand> GetKeyboardState(KeyboardState state)
+        {
+            var commands = new List<BaseInputCommand>();
+
+            if (IsPressed(state, Keys.Up))
+            {
+                commands.Add(new SplashCommand.MoveUp());
+            }
+
+            if (IsPressed(state, Keys.Down))
+            {
+                commands.Add(new SplashCommand.MoveDown());
+            }
+
+            if (IsPressed(state, Keys.Enter))
+            {
+                commands.Add(new SplashCommand.Select());
+            }
+
+            return commands;
+        }
+
+        public override IEnumerable<BaseInputCommand> GetMouseState(MouseState state)
+        {
+            var commands = new List<BaseInputCommand>();
+            if (state != _oldMouseState)
+            {
+                var newPos = MainGame.Instance.ConvertToRenderScreen(state.Position);
+                var oldPos = MainGame.Instance.ConvertToRenderScreen(_oldMouseState.Position);
+
+                if (newPos != oldPos)
+                {
+                    commands.Add(new BaseInputCommand.MouseMoveEvent(oldPos, newPos));
+                }
+
+                if (state.LeftButton == ButtonState.Pressed && _oldMouseState.LeftButton == ButtonState.Released)
+                {
+                    commands.Add(new BaseInputCommand.MouseClickEvent(newPos));
+                }
+
+            }
+
+
+            return commands;
+        }
+    }
+}
