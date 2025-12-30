@@ -103,7 +103,7 @@ namespace QuizGameMG.Engine.States
             foreach (var gameObject in _gameObjects.OrderBy(x => x.zIndex))
             {
 #if DEBUG
-                gameObject.RenderBoundingBox(spriteBatch);
+                //gameObject.RenderBoundingBox(spriteBatch);
 #endif
 
                 gameObject.Render(spriteBatch);

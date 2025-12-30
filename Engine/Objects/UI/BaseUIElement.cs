@@ -17,6 +17,9 @@ namespace QuizGameMG.Engine.Objects.UI
 
         public bool Enabled { get; set; } = true;
 
+        public override int Width => _width;
+        public override int Height => _height;
+
         public override Vector2 Position
         {
             set
@@ -101,6 +104,15 @@ namespace QuizGameMG.Engine.Objects.UI
                 if (element.Enabled)
                     element.Render(spriteBatch);
             }
+        }
+
+
+        public override void RenderBoundingBox(SpriteBatch spriteBatch)
+        {
+            if (!Enabled)
+                return;
+
+            base.RenderBoundingBox(spriteBatch);
         }
     }
 }

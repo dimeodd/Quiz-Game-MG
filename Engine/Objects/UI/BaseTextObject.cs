@@ -6,12 +6,20 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Objects
+namespace QuizGameMG.Engine.Objects.UI
 {
-    public abstract class BaseTextObject : BaseGameObject
+    public abstract class BaseTextObject : BaseUIElement
     {
         protected SpriteFont _font;
-        public string Text { get; set; }
+
+        protected BaseTextObject() : base(1, 1) { }
+
+        public string Text { get; set; } = string.Empty;
+
+        public Vector2 Size => _font.MeasureString(Text);
+
+        public override int Width => (int)Size.X;
+        public override int Height => (int)Size.Y;
 
         public override void Render(SpriteBatch spriteBatch)
         {

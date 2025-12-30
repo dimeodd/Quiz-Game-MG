@@ -87,14 +87,15 @@ namespace QuizGameMG.UI
                 var newPos = MainGame.Instance.ConvertToRenderScreen(state.Position);
                 var oldPos = MainGame.Instance.ConvertToRenderScreen(_oldMouseState.Position);
 
-                if (newPos != oldPos)
-                {
-                    commands.Add(new UICommand.MoveMouse(oldPos, newPos));
-                }
-
                 if (state.LeftButton == ButtonState.Pressed && _oldMouseState.LeftButton == ButtonState.Released)
                 {
                     commands.Add(new UICommand.MousePress(newPos));
+                    commands.Add(new UICommand.MoveMouse(oldPos, newPos));
+                }
+
+                if (newPos != oldPos)
+                {
+                    commands.Add(new UICommand.MoveMouse(oldPos, newPos));
                 }
             }
 

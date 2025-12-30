@@ -29,20 +29,20 @@ namespace QuizGameMG.UI
             set => _downButton = value;
             get
             {
-                try
-                {
-                    if (_downButton == null)
-                        return this;
-
-                    if (_downButton.Enabled)
-                        return _downButton;
-                    else
-                        return _downButton.DownButton;
-                }
-                catch
-                {
+                if (_downButton == null)
                     return this;
+
+                var button = this;
+                var overflowProtect = 100;
+                while (overflowProtect > 0)
+                {
+                    button = button._downButton;
+                    overflowProtect--;
+
+                    if (button.Enabled)
+                        return button;
                 }
+                return this;
             }
         }
 
@@ -51,20 +51,20 @@ namespace QuizGameMG.UI
             set => _upButton = value;
             get
             {
-                try
-                {
-                    if (_upButton == null)
-                        return this;
-
-                    if (_upButton.Enabled)
-                        return _upButton;
-                    else
-                        return _upButton.UpButton;
-                }
-                catch
-                {
+                if (_upButton == null)
                     return this;
+
+                var button = this;
+                var overflowProtect = 100;
+                while (overflowProtect > 0)
+                {
+                    button = button._upButton;
+                    overflowProtect--;
+
+                    if (button.Enabled)
+                        return button;
                 }
+                return this;
             }
         }
 
@@ -73,20 +73,20 @@ namespace QuizGameMG.UI
             set => _leftButton = value;
             get
             {
-                try
-                {
-                    if (_leftButton == null)
-                        return this;
-
-                    if (_leftButton.Enabled)
-                        return _leftButton;
-                    else
-                        return _leftButton.LeftButton;
-                }
-                catch
-                {
+                if (_leftButton == null)
                     return this;
+
+                var button = this;
+                var overflowProtect = 100;
+                while (overflowProtect > 0)
+                {
+                    button = button._leftButton;
+                    overflowProtect--;
+
+                    if (button.Enabled)
+                        return button;
                 }
+                return this;
             }
         }
 
@@ -95,20 +95,20 @@ namespace QuizGameMG.UI
             set => _rightButton = value;
             get
             {
-                try
-                {
-                    if (_rightButton == null)
-                        return this;
-
-                    if (_rightButton.Enabled)
-                        return _rightButton;
-                    else
-                        return _rightButton.RightButton;
-                }
-                catch
-                {
+                if (_rightButton == null)
                     return this;
+
+                var button = this;
+                var overflowProtect = 100;
+                while (overflowProtect > 0)
+                {
+                    button = button._rightButton;
+                    overflowProtect--;
+
+                    if (button.Enabled)
+                        return button;
                 }
+                return this;
             }
         }
 
@@ -151,9 +151,16 @@ namespace QuizGameMG.UI
 
         public override void Render(SpriteBatch spriteBatch)
         {
-            var color = _isSelected ? Color.White : Color.Gray;
-            spriteBatch.Draw(_texture, Position, _texture.Bounds, color);
-            spriteBatch.DrawString(_font, _text, Position + _textPosition, Color.White);
+            var color = Color.White;
+            var offset = new Vector2();
+            if (_isSelected)
+            {
+                color = Color.Gray;
+                offset = new Vector2(0, 3);
+            }
+
+            spriteBatch.Draw(_texture, offset + Position, _texture.Bounds, color);
+            spriteBatch.DrawString(_font, _text, offset + Position + _textPosition, Color.White);
         }
     }
 }

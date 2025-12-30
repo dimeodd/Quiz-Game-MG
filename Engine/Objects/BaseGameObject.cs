@@ -56,7 +56,7 @@ namespace QuizGameMG.Engine.Objects
             spriteBatch.Draw(_texture, _position, Color.White);
         }
 
-        public void RenderBoundingBox(SpriteBatch spriteBatch)
+        public virtual void RenderBoundingBox(SpriteBatch spriteBatch)
         {
             if (_boundingBoxTexture == null)
             {

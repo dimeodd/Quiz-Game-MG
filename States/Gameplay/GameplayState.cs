@@ -6,6 +6,7 @@ using QuizGameMG.States.Splash;
 using QuizGameMG.UI;
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.Metrics;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -15,27 +16,39 @@ namespace QuizGameMG.States.Gameplay
     public class GameplayState : BaseGameState
     {
         //less then 26
+        private const int NB_TRIES = 10;
         private const int GRID_WIDTH = 7;
         private const int GRID_SPACE = 6;
+        private const string buttonTexture = "images/button1";
         private const string SquareButtonTexture = "images/button_square";
         private const string letterFontName = "fonts/letters";
+        private const string menuFontName = "fonts/menuFont";
 
+        private SpriteFont _menuFont;
         private SpriteFont _letterFont;
+        private Texture2D _squareButtonTexture;
 
         private readonly int _seed;
         private int _levelNb;
+        private int _score;
         private LevelReader _levelReader;
 
-
-        private string _currentWord = "test";
-
-        private List<Button> _letterButtons = new List<Button>();
-        protected List<char> _selectedLetters = new List<char>();
-
-
+        private BaseUIElement _pauseScreen;
+        private BaseUIElement _gameOverScreen;
+        private BaseUIElement _winScreen;
         private BaseUIElement _letterUI;
         private BaseUIElement _canvas;
         private BaseUIElement _currentButton;
+
+        private TextObject _tryCounterText;
+        private TextObject _scoreCounterText;
+        private TextObject _theWordText;
+
+        //Resetable variables
+        private string _currentWord;
+        private int _tryLeft;
+        private List<Button> _letterButtons = new List<Button>();
+        protected List<char> _selectedLetters = new List<char>();
 
         public GameplayState(int seed, int levelNb)
         {
@@ -46,11 +59,36 @@ namespace QuizGameMG.States.Gameplay
         public override void LoadContent()
         {
             _levelReader = new LevelReader(_seed);
+            _menuFont = LoadFont(menuFontName);
             _letterFont = LoadFont(letterFontName);
+            _squareButtonTexture = LoadTexture(SquareButtonTexture);
+
+            _tryCounterText = new TextObject(_menuFont);
+            _tryCounterText.Position = new Vector2(_viewportWidth - 200, 10);
+            SetTryCount(NB_TRIES);
+            AddGameObject(_tryCounterText);
+
+            _scoreCounterText = new TextObject(_menuFont);
+            _scoreCounterText.Position = new Vector2(10, 10);
+            //SetScore(0);
+            AddGameObject(_scoreCounterText);
+
+            _theWordText = new TextObject(_letterFont);
+            _theWordText.Position = new Vector2(0, 60);
+            AddGameObject(_theWordText);
 
             _letterUI = CreateLetters();
+            AddGameObject(_letterUI);
+
+            _winScreen = CreateWinScreen();
+            AddGameObject(_winScreen);
 
             Reset();
+        }
+
+        private void SetTryCount(int tryCount)
+        {
+            _tryCounterText.Text = string.Format(Resources.Resources.tries_left, tryCount);
         }
 
         private BaseUIElement CreateLetters()
@@ -58,16 +96,14 @@ namespace QuizGameMG.States.Gameplay
             var ownerCanvas = new BaseUIElement(1, 1);
             ownerCanvas.Position = new Vector2(30, 200);
             ownerCanvas.OnObjectChanged += _canvas_OnObjectChanged;
-            AddGameObject(ownerCanvas);
 
-            var squareButtonTexture = LoadTexture(SquareButtonTexture);
             for (int i = 0, iMax = 26; i < iMax; i++)
             {
                 var x = i % GRID_WIDTH;
                 var y = i / GRID_WIDTH;
                 var letter = (int)'A' + i;
 
-                var button = new LetterButton(squareButtonTexture, _letterFont);
+                var button = new Button(_squareButtonTexture, _letterFont);
                 button.Position = new Vector2(x * (button.Width + GRID_SPACE), y * (button.Height + GRID_SPACE));
                 button.Text = ((char)letter).ToString();
                 button.OnClick += _button_OnClick;
@@ -126,19 +162,73 @@ namespace QuizGameMG.States.Gameplay
             return ownerCanvas;
         }
 
+
+        private BaseUIElement CreateWinScreen()
+        {
+            var canvas = new ColoredRect(new Color(0f, 0f, 0f, 0.4f), _viewportWidth, _viewportHeight);
+            canvas.OnObjectChanged += _canvas_OnObjectChanged;
+            canvas.Enabled = false;
+
+            var offsetY = 120;
+
+            var winText = new TextObject(_letterFont);
+            winText.Text = Resources.Resources.level_complete;
+            winText.Position = new Vector2((canvas.Width - winText.Width) / 2f, offsetY);
+
+            var buttonTex = LoadTexture(buttonTexture);
+
+            var button1 = new Button(buttonTex, _menuFont);
+            button1.Text = "[PH] Continue";
+            button1.Position = new Vector2((canvas.Width - button1.Width) / 2f, offsetY + 70);
+            button1.OnObjectChanged += _button_OnObjectChanged;
+            button1.OnClick += (_, _) =>
+            {
+                _levelNb++;
+                Reset();
+            };
+
+            var button2 = new Button(buttonTex, _menuFont);
+            button2.Text = "[PH] Main menu";
+            button2.Position = new Vector2((canvas.Width - button2.Width) / 2f, offsetY + 130);
+            button2.OnObjectChanged += _button_OnObjectChanged;
+            button2.OnClick += (_, _) => SwitchState(new SplashState());
+
+            button1.UpButton = button1.DownButton = button1.LeftButton = button1.RightButton
+                = button2;
+            button2.UpButton = button2.DownButton = button2.LeftButton = button2.RightButton
+               = button1;
+
+            canvas.AddChildrens(new BaseUIElement[]{
+                winText,
+                button1,
+                button2
+            });
+
+            return canvas;
+        }
+
         private void Reset()
         {
             foreach (var button in _letterButtons)
             {
                 button.Enabled = true;
             }
+
+            _selectedLetters = new List<char>();
+            _tryLeft = NB_TRIES;
+            _currentWord = _levelReader.LoadLevel(_levelNb);
+            UpdateUiWord();
+
+            //_pauseScreen.Enabled =
+            //_gameOverScreen.Enabled =
+            _winScreen.Enabled = false;
             SetCanvas(_letterUI);
         }
 
         private void SetCanvas(BaseUIElement canvas)
         {
             _canvas = canvas;
-            SelectButton(_canvas.Childrens.First(x => x.Enabled));
+            SelectButton(_canvas.Childrens.First(x => x is Button & x.Enabled));
         }
 
         private void SelectButton(BaseUIElement button)
@@ -150,6 +240,7 @@ namespace QuizGameMG.States.Gameplay
                 _currentButton?.Select();
             }
         }
+
         private void _canvas_OnObjectChanged(object sender, BaseGameStateEvent e)
         {
             var ui = sender as BaseUIElement;
@@ -157,20 +248,73 @@ namespace QuizGameMG.States.Gameplay
             {
                 case SplashEvent.SelectUp:
                 case SplashEvent.SelectDown:
-                    var button = ui.Childrens.First(x => x.Enabled);
+                    var button = ui.Childrens.First(x => x is Button & x.Enabled);
                     SelectButton(button);
                     break;
             }
         }
+
         private void _button_OnClick(object sender, EventArgs e)
         {
-            var button = sender as LetterButton;
+            var button = sender as Button;
             var letter = button.Text.ToLower(System.Globalization.CultureInfo.InvariantCulture);
 
-            _selectedLetters.Add(letter[0]);
             button.Enabled = false;
             SelectButton(button.RightButton);
+
+            CheckSelectedLetter(letter[0]);
         }
+
+        private void CheckSelectedLetter(char letter)
+        {
+            if (_currentWord.Contains(letter))
+                _selectedLetters.Add(letter);
+            else
+                _tryLeft--;
+
+            UpdateUiWord();
+            SetTryCount(_tryLeft);
+
+            var notOpenedLettersNb = _currentWord.Where(x => !_selectedLetters.Contains(x)).Count();
+
+            if (notOpenedLettersNb == 0)
+            {
+                ShowWinScreen();
+            }
+            else if (_tryLeft <= 0)
+            {
+                //ShowGameOverScreen();
+            }
+        }
+
+        private void ShowWinScreen()
+        {
+            _winScreen.Enabled = true;
+            SetCanvas(_winScreen);
+        }
+
+        private void UpdateUiWord()
+        {
+            var sb = new StringBuilder(32);
+
+            for (int i = 0; i < _currentWord.Length; i++)
+            {
+                if (_selectedLetters.Contains(_currentWord[i]))
+                    sb.Append(_currentWord[i]);
+                else
+                    sb.Append('_');
+
+                if (i < _currentWord.Length - 1)
+                    sb.Append(' ');
+            }
+
+            _theWordText.Text = sb.ToString();
+
+            var textWidth = _theWordText.Width;
+            var posX = (_viewportWidth - textWidth) / 2;
+            _theWordText.Position = new Vector2(posX, _theWordText.Position.Y);
+        }
+
         private void _button_OnObjectChanged(object sender, BaseGameStateEvent e)
         {
             var button = sender as Button;
@@ -228,17 +372,17 @@ namespace QuizGameMG.States.Gameplay
                     _currentButton.SendEvent(new SplashEvent.Click());
                 }
 
-                if (x is UICommand.MoveMouse e)
-                {
-                    var element = _canvas.GetElementFromPos(e.Position);
-                    SelectButton(element);
-                }
-
                 if (x is UICommand.MousePress c)
                 {
                     var element = _canvas.GetElementFromPos(c.Position);
                     SelectButton(element);
                     element?.SendEvent(new SplashEvent.Click());
+                }
+
+                if (x is UICommand.MoveMouse e)
+                {
+                    var element = _canvas.GetElementFromPos(e.Position);
+                    SelectButton(element);
                 }
             });
         }
