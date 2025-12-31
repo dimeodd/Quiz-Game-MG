@@ -119,57 +119,145 @@ namespace GuessWordMG.States.Gameplay
 
         private void LinkButtons()
         {
-            for (int i = 0, iMax = _letterButtons.Count; i < iMax; i++)
+            var yMax = _letterButtons.Count / GRID_WIDTH + (_letterButtons.Count % GRID_WIDTH > 0 ? 1 : 0);
+
+            for (int i = 0; i < _letterButtons.Count; i++)
             {
-                var leftIndex = i - 1;
-                var rightIndex = i + 1;
-                var upIndex = i - GRID_WIDTH;
-                var downIndex = i + GRID_WIDTH;
+                if (!_letterButtons[i].Enabled)
+                    continue;
 
-                var x = i % GRID_WIDTH;
-                var y = i / GRID_WIDTH;
-                var rowMaxWidth = Math.Min(GRID_WIDTH, iMax - GRID_WIDTH * y);
-                var nextRowMaxWidth = Math.Min(GRID_WIDTH, iMax - GRID_WIDTH * (y + 1));
-
-                if (i == 0)
-                {
-                    leftIndex = iMax - 1;
-                }
-                if (i == iMax - 1)
-                {
-                    rightIndex = 0;
-                }
-                if (i < GRID_WIDTH)
-                {
-                    if (--x < 0)
-                        x = GRID_WIDTH - 1;
-
-                    var lastRowWidth = iMax % GRID_WIDTH;
-                    var maxRows = iMax / GRID_WIDTH;
-
-                    if (lastRowWidth == 0 || x < lastRowWidth)
-                        upIndex = GRID_WIDTH * maxRows + x;
-                    else
-                        upIndex = GRID_WIDTH * (maxRows - 1) + x;
-                }
-                if (downIndex >= iMax || x >= nextRowMaxWidth)
-                {
-                    if (++x >= GRID_WIDTH)
-                        x = 0;
-
-                    downIndex = x;
-                }
-
-                _letterButtons[i].LeftButton = _letterButtons[leftIndex];
-                _letterButtons[i].RightButton = _letterButtons[rightIndex];
-                _letterButtons[i].UpButton = _letterButtons[upIndex];
-                _letterButtons[i].DownButton = _letterButtons[downIndex];
+                _letterButtons[i].LeftButton = GetLeftButton(i);
+                _letterButtons[i].RightButton = GetRightButton(i);
+                _letterButtons[i].UpButton = GetUpButton(i);
+                _letterButtons[i].DownButton = GetDownButton(i);
             }
 
-            Button Get(int x, int y)
+            Button GetUpButton(int sourceIndex)
+            {
+                var sx = sourceIndex % GRID_WIDTH;
+                var sy = sourceIndex / GRID_WIDTH;
+
+                if (sy == 0)
+                    return null;
+
+                for (var y = sy - 1; sy >= 0; y--)
+                {
+                    for (var i = 0; i < GRID_WIDTH; i++)
+                    {
+                        var leftX = sx - i;
+                        var rightX = sx + i;
+
+                        var button = GetButton(leftX, y);
+                        if (button != null)
+                            return button;
+
+                        button = GetButton(rightX, y);
+                        if (button != null)
+                            return button;
+                    }
+                }
+
+                return null;
+            }
+
+            Button GetDownButton(int sourceIndex)
+            {
+                var sx = sourceIndex % GRID_WIDTH;
+                var sy = sourceIndex / GRID_WIDTH;
+
+                if (sy == yMax - 1)
+                    return null;
+
+                for (var y = sy + 1; sy < yMax; y++)
+                {
+                    for (var i = 0; i < GRID_WIDTH; i++)
+                    {
+                        var leftX = sx - i;
+                        var rightX = sx + i;
+
+                        var button = GetButton(leftX, y);
+                        if (button != null)
+                            return button;
+
+                        button = GetButton(rightX, y);
+                        if (button != null)
+                            return button;
+                    }
+                }
+                return null;
+            }
+
+            Button GetRightButton(int sourceIndex)
+            {
+                var sx = sourceIndex % GRID_WIDTH;
+                var sy = sourceIndex / GRID_WIDTH;
+
+                if (sx == GRID_WIDTH - 1)
+                    return null;
+
+                for (var x = sx + 1; x < GRID_WIDTH; x++)
+                {
+                    var button = GetButton(x, sy);
+                    if (button != null)
+                        return button;
+                }
+                for (var x = sx + 1; x < GRID_WIDTH; x++)
+                {
+                    for (var i = 0; i < yMax; i++)
+                    {
+                        var upY = sy - i;
+                        var downY = sy + i;
+
+                        var button = GetButton(x, upY);
+                        if (button != null)
+                            return button;
+
+                        button = GetButton(x, downY);
+                        if (button != null)
+                            return button;
+                    }
+                }
+                return null;
+            }
+
+            Button GetLeftButton(int sourceIndex)
+            {
+                var sx = sourceIndex % GRID_WIDTH;
+                var sy = sourceIndex / GRID_WIDTH;
+
+                if (sx == 0)
+                    return null;
+
+                for (var x = sx - 1; x >= 0; x--)
+                {
+                    var button = GetButton(x, sy);
+                    if (button != null)
+                        return button;
+                }
+                for (var x = sx - 1; x >= 0; x--)
+                {
+                    for (var i = 0; i < yMax; i++)
+                    {
+                        var upY = sy - i;
+                        var downY = sy + i;
+
+                        var button = GetButton(x, upY);
+                        if (button != null)
+                            return button;
+
+                        button = GetButton(x, downY);
+                        if (button != null)
+                            return button;
+                    }
+                }
+                return null;
+            }
+
+            Button GetButton(int x, int y)
             {
                 var index = GRID_WIDTH * y + x;
-                if (index >= _letterButtons.Count)
+                if (index >= _letterButtons.Count || index < 0
+                    || x >= GRID_WIDTH || x < 0)
                     return null;
 
                 var button = _letterButtons[index];
@@ -277,6 +365,7 @@ namespace GuessWordMG.States.Gameplay
             var letter = button.Text.ToLower(System.Globalization.CultureInfo.InvariantCulture);
 
             button.Enabled = false;
+            LinkButtons();
             SelectButton(button.RightButton);
 
             CheckSelectedLetter(letter[0]);
