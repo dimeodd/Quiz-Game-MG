@@ -1,13 +1,13 @@
 ﻿using Microsoft.Xna.Framework.Graphics;
-using QuizGameMG.Engine.Objects;
-using QuizGameMG.Engine.Objects.Collisions;
+using GuessWordMG.Engine.Objects;
+using GuessWordMG.Engine.Objects.Collisions;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Objects.UI
+namespace GuessWordMG.Engine.Objects.UI
 {
     public class BaseUIElement : BaseGameObject
     {

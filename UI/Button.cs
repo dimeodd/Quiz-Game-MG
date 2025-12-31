@@ -1,12 +1,12 @@
-﻿using QuizGameMG.Engine.Objects;
-using QuizGameMG.Engine.Objects.UI;
+﻿using GuessWordMG.Engine.Objects;
+using GuessWordMG.Engine.Objects.UI;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.UI
+namespace GuessWordMG.UI
 {
     public class Button : BaseUIElement
     {

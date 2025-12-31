@@ -1,13 +1,13 @@
 ﻿using Microsoft.Xna.Framework.Input;
-using QuizGameMG.Engine;
-using QuizGameMG.Engine.Input;
+using GuessWordMG.Engine;
+using GuessWordMG.Engine.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.UI
+namespace GuessWordMG.UI
 {
     internal class UIMapper : BaseInputMapper
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Helpers
+namespace GuessWordMG.Engine.Helpers
 {
     public class RandomNumberGenerator
     {

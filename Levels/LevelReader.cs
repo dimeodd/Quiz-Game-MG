@@ -1,4 +1,4 @@
-using QuizGameMG.Engine.Helpers;
+using GuessWordMG.Engine.Helpers;
 using System;
 using System.Collections;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using System.Reflection;
 using System.Text;
 using System.Text.RegularExpressions;
 
-namespace QuizGameMG.Levels
+namespace GuessWordMG.Levels
 {
     public class LevelReader
     {

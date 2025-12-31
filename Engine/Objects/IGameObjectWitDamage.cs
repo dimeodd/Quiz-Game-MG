@@ -1,4 +1,4 @@
-﻿namespace QuizGameMG.Engine.Objects
+﻿namespace GuessWordMG.Engine.Objects
 {
     public interface IGameObjectWitDamage
     {

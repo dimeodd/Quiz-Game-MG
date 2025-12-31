@@ -6,7 +6,7 @@ using System.Reflection;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Helpers
+namespace GuessWordMG.Engine.Helpers
 {
     public class FileLoader
     {

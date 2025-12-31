@@ -1,9 +1,9 @@
-﻿using QuizGameMG.Engine.Input;
-using QuizGameMG.Engine.Objects.UI;
-using QuizGameMG.Engine.States;
-using QuizGameMG.Levels;
-using QuizGameMG.States.Splash;
-using QuizGameMG.UI;
+﻿using GuessWordMG.Engine.Input;
+using GuessWordMG.Engine.Objects.UI;
+using GuessWordMG.Engine.States;
+using GuessWordMG.Levels;
+using GuessWordMG.States.Splash;
+using GuessWordMG.UI;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
@@ -11,7 +11,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.States.Gameplay
+namespace GuessWordMG.States.Gameplay
 {
     public class GameplayState : BaseGameState
     {
@@ -112,6 +112,13 @@ namespace QuizGameMG.States.Gameplay
             }
             ownerCanvas.AddChildrens(_letterButtons);
 
+            LinkButtons();
+
+            return ownerCanvas;
+        }
+
+        private void LinkButtons()
+        {
             for (int i = 0, iMax = _letterButtons.Count; i < iMax; i++)
             {
                 var leftIndex = i - 1;
@@ -159,9 +166,19 @@ namespace QuizGameMG.States.Gameplay
                 _letterButtons[i].DownButton = _letterButtons[downIndex];
             }
 
-            return ownerCanvas;
-        }
+            Button Get(int x, int y)
+            {
+                var index = GRID_WIDTH * y + x;
+                if (index >= _letterButtons.Count)
+                    return null;
 
+                var button = _letterButtons[index];
+                if (!button.Enabled)
+                    return null;
+
+                return button;
+            }
+        }
 
         private BaseUIElement CreateWinScreen()
         {

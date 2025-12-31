@@ -1,4 +1,4 @@
-﻿namespace QuizGameMG.Engine.Sound
+﻿namespace GuessWordMG.Engine.Sound
 {
     public class SoundAttribute
     {

@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Particles
+namespace GuessWordMG.Engine.Particles
 {
     public class Particle
     {

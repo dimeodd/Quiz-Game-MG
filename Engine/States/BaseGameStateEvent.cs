@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.States
+namespace GuessWordMG.Engine.States
 {
     public class BaseGameStateEvent
     {

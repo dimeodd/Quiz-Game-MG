@@ -1,8 +1,8 @@
-﻿using QuizGameMG.Engine.Input;
-using QuizGameMG.Engine.States;
-using QuizGameMG.States.Splash;
+﻿using GuessWordMG.Engine.Input;
+using GuessWordMG.Engine.States;
+using GuessWordMG.States.Splash;
 
-namespace QuizGameMG.UI
+namespace GuessWordMG.UI
 {
     public class UICommand : BaseInputCommand
     {

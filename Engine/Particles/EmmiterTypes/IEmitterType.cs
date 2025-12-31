@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Particles.EmitterTypes
+namespace GuessWordMG.Engine.Particles.EmitterTypes
 {
     public interface IEmitterType
     {

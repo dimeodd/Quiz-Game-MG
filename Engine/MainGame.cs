@@ -1,8 +1,8 @@
-﻿using QuizGameMG.Engine.States;
+﻿using GuessWordMG.Engine.States;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 
-namespace QuizGameMG.Engine
+namespace GuessWordMG.Engine
 {
     public class MainGame : Game
     {

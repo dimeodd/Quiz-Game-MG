@@ -1,12 +1,12 @@
-﻿using QuizGameMG.Engine.States;
-using QuizGameMG.Objects;
+﻿using GuessWordMG.Engine.States;
+using GuessWordMG.Objects;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.States.Splash
+namespace GuessWordMG.States.Splash
 {
     internal class SplashEvent : BaseGameStateEvent
     {

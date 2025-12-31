@@ -1,12 +1,12 @@
 ﻿using Microsoft.Xna.Framework;
-using QuizGameMG.Engine.Helpers;
+using GuessWordMG.Engine.Helpers;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Particles
+namespace GuessWordMG.Engine.Particles
 {
     public abstract class EmitterParticleState
     {

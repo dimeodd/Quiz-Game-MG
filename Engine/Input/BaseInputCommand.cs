@@ -1,4 +1,4 @@
-﻿namespace QuizGameMG.Engine.Input
+﻿namespace GuessWordMG.Engine.Input
 {
     public class BaseInputCommand { }
 }

@@ -1,11 +1,11 @@
 ﻿global using Microsoft.Xna.Framework;
 global using Microsoft.Xna.Framework.Graphics;
-global using BoundingBox = QuizGameMG.Engine.Objects.Collisions.BoundingBox;
-using QuizGameMG.Engine;
-using QuizGameMG.States.Splash;
+global using BoundingBox = GuessWordMG.Engine.Objects.Collisions.BoundingBox;
+using GuessWordMG.Engine;
+using GuessWordMG.States.Splash;
 using System;
 
-namespace QuizGameMG;
+namespace GuessWordMG;
 public static class Program
 {
     private const int WIDTH = 640;

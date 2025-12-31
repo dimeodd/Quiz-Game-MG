@@ -1,11 +1,11 @@
-﻿using QuizGameMG.Engine.States;
-using QuizGameMG.Engine.Objects.Collisions;
+﻿using GuessWordMG.Engine.States;
+using GuessWordMG.Engine.Objects.Collisions;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
 using System.Collections.Generic;
 
-namespace QuizGameMG.Engine.Objects
+namespace GuessWordMG.Engine.Objects
 {
     public class BaseGameObject
     {

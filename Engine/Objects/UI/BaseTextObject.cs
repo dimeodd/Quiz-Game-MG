@@ -6,7 +6,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Objects.UI
+namespace GuessWordMG.Engine.Objects.UI
 {
     public abstract class BaseTextObject : BaseUIElement
     {

@@ -4,7 +4,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Objects.Data
+namespace GuessWordMG.Objects.Data
 {
     internal class UserData
     {

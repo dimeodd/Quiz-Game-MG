@@ -1,7 +1,7 @@
 ﻿using Microsoft.Xna.Framework.Input;
 using System;
 
-namespace QuizGameMG.Engine.Input
+namespace GuessWordMG.Engine.Input
 {
     public class InputManager
     {

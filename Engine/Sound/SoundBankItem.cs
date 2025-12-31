@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Sound
+namespace GuessWordMG.Engine.Sound
 {
     public class SoundBankItem
     {

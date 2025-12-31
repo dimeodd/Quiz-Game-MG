@@ -1,6 +1,6 @@
-﻿using QuizGameMG.Engine.Input;
-using QuizGameMG.Engine.Objects;
-using QuizGameMG.Engine.Sound;
+﻿using GuessWordMG.Engine.Input;
+using GuessWordMG.Engine.Objects;
+using GuessWordMG.Engine.Sound;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Audio;
 using Microsoft.Xna.Framework.Content;
@@ -12,7 +12,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.States
+namespace GuessWordMG.Engine.States
 {
     public abstract class BaseGameState
     {

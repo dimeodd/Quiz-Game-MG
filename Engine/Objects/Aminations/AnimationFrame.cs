@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Objects.Aminations
+namespace GuessWordMG.Engine.Objects.Aminations
 {
     public class AnimationFrame
     {

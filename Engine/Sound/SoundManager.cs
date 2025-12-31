@@ -1,9 +1,9 @@
-﻿using QuizGameMG.Engine.States;
+﻿using GuessWordMG.Engine.States;
 using Microsoft.Xna.Framework.Audio;
 using System;
 using System.Collections.Generic;
 
-namespace QuizGameMG.Engine.Sound
+namespace GuessWordMG.Engine.Sound
 {
     public class SoundManager
     {

@@ -1,11 +1,11 @@
-﻿using QuizGameMG.Engine.Input;
+﻿using GuessWordMG.Engine.Input;
 using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.States.Gameplay
+namespace GuessWordMG.States.Gameplay
 {
     public class GameplayMapper : BaseInputMapper
     {

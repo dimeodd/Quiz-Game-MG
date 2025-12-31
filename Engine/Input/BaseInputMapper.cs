@@ -5,7 +5,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Input
+namespace GuessWordMG.Engine.Input
 {
     public class BaseInputMapper
     {

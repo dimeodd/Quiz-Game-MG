@@ -1,9 +1,9 @@
-﻿using QuizGameMG.Engine.Helpers;
-using QuizGameMG.Engine.Input;
-using QuizGameMG.Engine.Objects.UI;
-using QuizGameMG.Engine.States;
-using QuizGameMG.States.Gameplay;
-using QuizGameMG.UI;
+﻿using GuessWordMG.Engine.Helpers;
+using GuessWordMG.Engine.Input;
+using GuessWordMG.Engine.Objects.UI;
+using GuessWordMG.Engine.States;
+using GuessWordMG.States.Gameplay;
+using GuessWordMG.UI;
 using System;
 using System.Collections.Generic;
 using System.Globalization;
@@ -12,7 +12,7 @@ using System.Text;
 using System.Threading.Tasks;
 using System.Xml.Linq;
 
-namespace QuizGameMG.States.Splash
+namespace GuessWordMG.States.Splash
 {
     internal class SplashState : BaseGameState
     {

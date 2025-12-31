@@ -1,5 +1,5 @@
-﻿using QuizGameMG.Engine.Objects;
-using QuizGameMG.Engine.Particles.EmitterTypes;
+﻿using GuessWordMG.Engine.Objects;
+using GuessWordMG.Engine.Particles.EmitterTypes;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
 using System;
@@ -8,7 +8,7 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 
-namespace QuizGameMG.Engine.Particles
+namespace GuessWordMG.Engine.Particles
 {
     public class Emitter : BaseGameObject
     {
