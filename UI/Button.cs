@@ -151,16 +151,18 @@ namespace GuessWordMG.UI
 
         public override void Render(SpriteBatch spriteBatch)
         {
-            var color = Color.White;
+            var color = new Color(0.65f, 0.65f, 0.65f);
+            var fontColor = new Color(0.9f, 0.9f, 0.9f);
             var offset = new Vector2();
             if (_isSelected)
             {
-                color = Color.Gray;
-                offset = new Vector2(0, 3);
+                color = Color.White;
+                fontColor = Color.LightGoldenrodYellow;
+                offset = new Vector2(0, -3);
             }
 
             spriteBatch.Draw(_texture, offset + Position, _texture.Bounds, color);
-            spriteBatch.DrawString(_font, _text, offset + Position + _textPosition, Color.White);
+            spriteBatch.DrawString(_font, _text, offset + Position + _textPosition, fontColor);
         }
     }
 }

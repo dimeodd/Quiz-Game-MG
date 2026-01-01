@@ -21,6 +21,7 @@ namespace GuessWordMG.Objects
         public EndScreen(string header, Button[] buttons, SpriteFont headerFont, SpriteFont standartFont, Color color, int width, int height) : base(color, width, height)
         {
             var offsetY = 120;
+            var offsetX = Width / 2 + 40;
 
             var gameOverText = GetText(header, headerFont, offsetY);
             offsetY += gameOverText.Height + 10;
@@ -34,15 +35,19 @@ namespace GuessWordMG.Objects
             AddChildrens(buttons);
 
             _wordText = GetText(Resources.Resources.word, standartFont, offsetY);
+            _wordText.Position = new Vector2(offsetX - _wordText.Width, offsetY);
             offsetY += GameplayState.WORD_SMALL_SPACING;
 
             _scoreText = GetText(Resources.Resources.score, standartFont, offsetY);
+            _scoreText.Position = new Vector2(offsetX - _scoreText.Width, offsetY);
             offsetY += GameplayState.WORD_SMALL_SPACING;
 
             _recordText = GetText(Resources.Resources.record, standartFont, offsetY);
+            _recordText.Position = new Vector2(offsetX - _recordText.Width, offsetY);
             offsetY += GameplayState.WORD_SMALL_SPACING;
 
             _progressText = GetText(Resources.Resources.progress, standartFont, offsetY);
+            _progressText.Position = new Vector2(offsetX - _progressText.Width, offsetY);
 
             AddChildrens(new BaseUIElement[]{
                 _wordText,
@@ -52,7 +57,7 @@ namespace GuessWordMG.Objects
             });
         }
 
-        public void SetData(string word, int score, int record, string progress)
+        public void SetData(string word, string score, int record, string progress)
         {
             _wordText.Text = string.Format(Resources.Resources.word, word);
             _scoreText.Text = string.Format(Resources.Resources.score, score);

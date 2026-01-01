@@ -136,6 +136,9 @@
   <data name="new_game" xml:space="preserve">
     <value>Новая игра</value>
   </data>
+  <data name="new_record" xml:space="preserve">
+    <value>Новый рекорд!</value>
+  </data>
   <data name="play" xml:space="preserve">
     <value>Играть!</value>
   </data>

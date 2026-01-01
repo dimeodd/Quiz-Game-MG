@@ -36,7 +36,7 @@ namespace GuessWordMG.Levels
 
         private void LoadData()
         {
-            var loader = new FileLoader();
+            var loader = new FileHelper();
             var levelString = loader.LoadEmbeddedText("Levels.LevelData.alice30.txt");
 
             _allWords = Parce(levelString, MIN_WORD_LENGTH, MAX_WORD_LENGTH);

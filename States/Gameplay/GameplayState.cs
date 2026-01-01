@@ -3,14 +3,19 @@ using GuessWordMG.Engine.Objects.UI;
 using GuessWordMG.Engine.States;
 using GuessWordMG.Levels;
 using GuessWordMG.Objects;
+using GuessWordMG.Objects.Data;
+using GuessWordMG.Objects.Save;
 using GuessWordMG.States.Splash;
 using GuessWordMG.UI;
 using System;
 using System.Collections.Generic;
 using System.Diagnostics.Metrics;
+using System.Globalization;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
+using System.Xml.Serialization;
+using static System.Formats.Asn1.AsnWriter;
 
 namespace GuessWordMG.States.Gameplay
 {
@@ -32,8 +37,8 @@ namespace GuessWordMG.States.Gameplay
         private Texture2D _squareButtonTexture;
 
         //
-        private readonly int _seed;
-        private int _levelNb;
+        //private readonly int _seed;
+        //private int _levelNb;
         private LevelReader _levelReader;
         private BaseUIElement _canvas;
         private BaseUIElement _currentButton;
@@ -50,18 +55,20 @@ namespace GuessWordMG.States.Gameplay
         private string _currentWord;
         private int _score;
         private int _tryLeft;
+        private SaveData _save;
         private List<Button> _letterButtons = new List<Button>();
         protected List<char> _selectedLetters = new List<char>();
 
-        public GameplayState(int seed, int levelNb)
+        public GameplayState(SaveData save)
         {
-            _seed = seed;
-            _levelNb = levelNb;
+            _save = save;
+            if (_save.TryLeft < 1)
+                _save.TryLeft = NB_TRIES;
         }
 
         public override void LoadContent()
         {
-            _levelReader = new LevelReader(_seed);
+            _levelReader = new LevelReader(_save.Seed);
             _standartFont = LoadFont(MenuFontName);
             _headerFont = LoadFont(LetterFontName);
             _squareButtonTexture = LoadTexture(SquareButtonTexture);
@@ -351,8 +358,11 @@ namespace GuessWordMG.States.Gameplay
             GC.Collect();
 
             _selectedLetters = new List<char>();
+
             _tryLeft = NB_TRIES;
-            _currentWord = _levelReader.LoadLevel(_levelNb);
+            _currentWord = _levelReader.LoadLevel(_save.LevelNb);
+
+            LoadGame();
 
             UpdateUiWord();
             SetScore(_score);
@@ -409,9 +419,8 @@ namespace GuessWordMG.States.Gameplay
 
         private void CheckSelectedLetter(char letter)
         {
-            if (_currentWord.Contains(letter))
-                _selectedLetters.Add(letter);
-            else
+            _selectedLetters.Add(letter);
+            if (!_currentWord.Contains(letter))
                 _tryLeft--;
 
             UpdateUiWord();
@@ -427,26 +436,72 @@ namespace GuessWordMG.States.Gameplay
 
         private void Win()
         {
-            _levelNb++;
             _score += _tryLeft;
             SetScore(_score);
 
-            if (_levelNb < _levelReader.Count)
+            _save.Score = _score;
+            _save.LevelNb = _save.LevelNb + 1;
+            _save.TryLeft = NB_TRIES;
+            _save.OpenedChars = new char[0];
+            SaveManager.Instance.TrySetSaveData(_save);
+
+            var statistic = SaveManager.Instance.GetUserData();
+            string scoreText = _score.ToString();
+            if (_score > statistic.Record)
             {
-                _winScreen.SetData(_currentWord, _score, 999, $"{_levelNb}/{_levelReader.Count}");
+                scoreText = _score + " " + Resources.Resources.new_record;
+                statistic.Record = _score;
+                SaveManager.Instance.TrySetUserData(statistic);
+            }
+
+            if (_save.LevelNb < _levelReader.Count)
+            {
+                _winScreen.SetData(_currentWord, scoreText, statistic.Record, $"{_save.LevelNb}/{_levelReader.Count}");
                 SetCanvas(_winScreen);
             }
             else
             {
-                _gameCompleteScreen.SetData(_currentWord, _score, 999, $"{_levelNb}/{_levelReader.Count}");
+                _gameCompleteScreen.SetData(_currentWord, scoreText, statistic.Record, $"{_save.LevelNb}/{_levelReader.Count}");
                 SetCanvas(_gameCompleteScreen);
             }
         }
 
         private void GameOver()
         {
-            _gameOverScreen.SetData(_currentWord, _score, 999, $"{_levelNb}/{_levelReader.Count}");
+            var levelNb = _save.LevelNb;
+            var statistic = SaveManager.Instance.GetUserData();
+            SaveManager.Instance.DeleteSave();
+            _save = SaveManager.Instance.NewSave();
+
+            _gameOverScreen.SetData(_currentWord, _score.ToString(), statistic.Record, $"{levelNb}/{_levelReader.Count}");
             SetCanvas(_gameOverScreen);
+        }
+
+        private void SaveGame()
+        {
+            _save.Score = _score;
+            _save.TryLeft = _tryLeft;
+            _save.OpenedChars = _selectedLetters.ToArray();
+            SaveManager.Instance.TrySetSaveData(_save);
+        }
+        private void LoadGame()
+        {
+            if (0 < _save.TryLeft && _save.TryLeft < NB_TRIES)
+            {
+                _score = _save.Score;
+                _tryLeft = _save.TryLeft;
+                _selectedLetters = _save.OpenedChars.ToList();
+
+                foreach (var button in _letterButtons)
+                {
+                    var letter = button.Text.ToLower(CultureInfo.InvariantCulture)[0];
+                    if (_selectedLetters.Contains(letter))
+                    {
+                        button.Enabled = false;
+                    }
+                }
+                LinkButtons();
+            }
         }
 
         private void UpdateUiWord()
@@ -526,6 +581,12 @@ namespace GuessWordMG.States.Gameplay
                 if (x is UICommand.Accept)
                 {
                     _currentButton.SendEvent(new SplashEvent.Click());
+                }
+
+                if (x is UICommand.Back)
+                {
+                    SaveGame();
+                    SwitchState(new SplashState());
                 }
 
                 if (x is UICommand.MousePress c)

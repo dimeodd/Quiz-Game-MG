@@ -116,6 +116,15 @@ namespace GuessWordMG.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to New record!.
+        /// </summary>
+        internal static string new_record {
+            get {
+                return ResourceManager.GetString("new_record", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to Play!.
         /// </summary>
         internal static string play {

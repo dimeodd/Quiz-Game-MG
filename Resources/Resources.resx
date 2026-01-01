@@ -141,6 +141,9 @@
     <value>New game</value>
     <comment>menu</comment>
   </data>
+  <data name="new_record" xml:space="preserve">
+    <value>New record!</value>
+  </data>
   <data name="play" xml:space="preserve">
     <value>Play!</value>
     <comment>menu</comment>

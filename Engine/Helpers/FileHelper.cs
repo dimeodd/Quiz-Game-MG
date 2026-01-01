@@ -8,12 +8,14 @@ using System.Threading.Tasks;
 
 namespace GuessWordMG.Engine.Helpers
 {
-    public class FileLoader
+    public class FileHelper
     {
         private Assembly _assembly;
         private string _assemblyName;
 
-        public FileLoader()
+        public string AppDataFolder => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.ApplicationData), _assemblyName);
+
+        public FileHelper()
         {
             _assembly = Assembly.GetExecutingAssembly();
             _assemblyName = _assembly.GetName().Name;
