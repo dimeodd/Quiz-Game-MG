@@ -123,8 +123,12 @@
   <data name="contunue" xml:space="preserve">
     <value>Продолжить</value>
   </data>
+  <data name="game_complete" xml:space="preserve">
+    <value>   Поздравляю!
+Ты прошёл игру!</value>
+  </data>
   <data name="game_over" xml:space="preserve">
-    <value>ИРГА ОКОНЧЕНА</value>
+    <value>ИГРА ОКОНЧЕНА</value>
   </data>
   <data name="level_complete" xml:space="preserve">
     <value>Уровень пройден!</value>

@@ -79,6 +79,16 @@ namespace GuessWordMG.Resources {
         }
         
         /// <summary>
+        ///   Looks up a localized string similar to Congratulations!
+        ///     You won!.
+        /// </summary>
+        internal static string game_complete {
+            get {
+                return ResourceManager.GetString("game_complete", resourceCulture);
+            }
+        }
+        
+        /// <summary>
         ///   Looks up a localized string similar to GAME OVER.
         /// </summary>
         internal static string game_over {

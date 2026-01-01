@@ -2,6 +2,7 @@
 using GuessWordMG.Engine.Objects.UI;
 using GuessWordMG.Engine.States;
 using GuessWordMG.Levels;
+using GuessWordMG.Objects;
 using GuessWordMG.States.Splash;
 using GuessWordMG.UI;
 using System;
@@ -15,37 +16,39 @@ namespace GuessWordMG.States.Gameplay
 {
     public class GameplayState : BaseGameState
     {
-        //less then 26
+        public const int WORD_SPACING = 60;
+        public const int WORD_SMALL_SPACING = 30;
+
         private const int NB_TRIES = 10;
         private const int GRID_WIDTH = 7;
         private const int GRID_SPACE = 6;
-        private const string buttonTexture = "images/button1";
+        private const string ButtonTexture = "images/button1";
         private const string SquareButtonTexture = "images/button_square";
-        private const string letterFontName = "fonts/letters";
-        private const string menuFontName = "fonts/menuFont";
+        private const string LetterFontName = "fonts/letters";
+        private const string MenuFontName = "fonts/menuFont";
 
-        private SpriteFont _menuFont;
-        private SpriteFont _letterFont;
+        private SpriteFont _headerFont;
+        private SpriteFont _standartFont;
         private Texture2D _squareButtonTexture;
 
+        //
         private readonly int _seed;
         private int _levelNb;
-        private int _score;
         private LevelReader _levelReader;
-
-        private BaseUIElement _pauseScreen;
-        private BaseUIElement _gameOverScreen;
-        private BaseUIElement _winScreen;
-        private BaseUIElement _letterUI;
         private BaseUIElement _canvas;
         private BaseUIElement _currentButton;
 
-        private TextObject _tryCounterText;
+        private BaseUIElement _alphabet;
+        private EndScreen _gameCompleteScreen;
+        private EndScreen _gameOverScreen;
+        private EndScreen _winScreen;
         private TextObject _scoreCounterText;
+        private TextObject _tryCounterText;
         private TextObject _theWordText;
 
         //Resetable variables
         private string _currentWord;
+        private int _score;
         private int _tryLeft;
         private List<Button> _letterButtons = new List<Button>();
         protected List<char> _selectedLetters = new List<char>();
@@ -59,31 +62,43 @@ namespace GuessWordMG.States.Gameplay
         public override void LoadContent()
         {
             _levelReader = new LevelReader(_seed);
-            _menuFont = LoadFont(menuFontName);
-            _letterFont = LoadFont(letterFontName);
+            _standartFont = LoadFont(MenuFontName);
+            _headerFont = LoadFont(LetterFontName);
             _squareButtonTexture = LoadTexture(SquareButtonTexture);
 
-            _tryCounterText = new TextObject(_menuFont);
+            _tryCounterText = new TextObject(_standartFont);
             _tryCounterText.Position = new Vector2(_viewportWidth - 200, 10);
-            SetTryCount(NB_TRIES);
             AddGameObject(_tryCounterText);
 
-            _scoreCounterText = new TextObject(_menuFont);
+            _scoreCounterText = new TextObject(_standartFont);
             _scoreCounterText.Position = new Vector2(10, 10);
-            //SetScore(0);
             AddGameObject(_scoreCounterText);
 
-            _theWordText = new TextObject(_letterFont);
+            _theWordText = new TextObject(_headerFont);
             _theWordText.Position = new Vector2(0, 60);
             AddGameObject(_theWordText);
 
-            _letterUI = CreateLetters();
-            AddGameObject(_letterUI);
+            _alphabet = CreateLetters();
+            AddGameObject(_alphabet);
 
             _winScreen = CreateWinScreen();
+            _winScreen.Enabled = false;
             AddGameObject(_winScreen);
 
+            _gameOverScreen = CreateGameOverScreen();
+            _gameOverScreen.Enabled = false;
+            AddGameObject(_gameOverScreen);
+
+            _gameCompleteScreen = CreateGameCompleteScreen();
+            _gameCompleteScreen.Enabled = false;
+            AddGameObject(_gameCompleteScreen);
+
             Reset();
+        }
+
+        private void SetScore(int v)
+        {
+            _scoreCounterText.Text = string.Format(Resources.Resources.score, v);
         }
 
         private void SetTryCount(int tryCount)
@@ -103,7 +118,7 @@ namespace GuessWordMG.States.Gameplay
                 var y = i / GRID_WIDTH;
                 var letter = (int)'A' + i;
 
-                var button = new Button(_squareButtonTexture, _letterFont);
+                var button = new Button(_squareButtonTexture, _headerFont);
                 button.Position = new Vector2(x * (button.Width + GRID_SPACE), y * (button.Height + GRID_SPACE));
                 button.Text = ((char)letter).ToString();
                 button.OnClick += _button_OnClick;
@@ -111,8 +126,6 @@ namespace GuessWordMG.States.Gameplay
                 _letterButtons.Add(button);
             }
             ownerCanvas.AddChildrens(_letterButtons);
-
-            LinkButtons();
 
             return ownerCanvas;
         }
@@ -140,7 +153,7 @@ namespace GuessWordMG.States.Gameplay
                 if (sy == 0)
                     return null;
 
-                for (var y = sy - 1; sy >= 0; y--)
+                for (var y = sy - 1; y >= 0; y--)
                 {
                     for (var i = 0; i < GRID_WIDTH; i++)
                     {
@@ -168,7 +181,7 @@ namespace GuessWordMG.States.Gameplay
                 if (sy == yMax - 1)
                     return null;
 
-                for (var y = sy + 1; sy < yMax; y++)
+                for (var y = sy + 1; y < yMax; y++)
                 {
                     for (var i = 0; i < GRID_WIDTH; i++)
                     {
@@ -268,33 +281,17 @@ namespace GuessWordMG.States.Gameplay
             }
         }
 
-        private BaseUIElement CreateWinScreen()
+        private EndScreen CreateWinScreen()
         {
-            var canvas = new ColoredRect(new Color(0f, 0f, 0f, 0.4f), _viewportWidth, _viewportHeight);
-            canvas.OnObjectChanged += _canvas_OnObjectChanged;
-            canvas.Enabled = false;
+            var buttonTex = LoadTexture(ButtonTexture);
 
-            var offsetY = 120;
-
-            var winText = new TextObject(_letterFont);
-            winText.Text = Resources.Resources.level_complete;
-            winText.Position = new Vector2((canvas.Width - winText.Width) / 2f, offsetY);
-
-            var buttonTex = LoadTexture(buttonTexture);
-
-            var button1 = new Button(buttonTex, _menuFont);
-            button1.Text = "[PH] Continue";
-            button1.Position = new Vector2((canvas.Width - button1.Width) / 2f, offsetY + 70);
+            var button1 = new Button(buttonTex, _standartFont);
+            button1.Text = Resources.Resources.contunue;
             button1.OnObjectChanged += _button_OnObjectChanged;
-            button1.OnClick += (_, _) =>
-            {
-                _levelNb++;
-                Reset();
-            };
+            button1.OnClick += (_, _) => Reset();
 
-            var button2 = new Button(buttonTex, _menuFont);
+            var button2 = new Button(buttonTex, _standartFont);
             button2.Text = "[PH] Main menu";
-            button2.Position = new Vector2((canvas.Width - button2.Width) / 2f, offsetY + 130);
             button2.OnObjectChanged += _button_OnObjectChanged;
             button2.OnClick += (_, _) => SwitchState(new SplashState());
 
@@ -303,11 +300,42 @@ namespace GuessWordMG.States.Gameplay
             button2.UpButton = button2.DownButton = button2.LeftButton = button2.RightButton
                = button1;
 
-            canvas.AddChildrens(new BaseUIElement[]{
-                winText,
-                button1,
-                button2
-            });
+            var canvas = new EndScreen(Resources.Resources.level_complete,
+                new[] { button1, button2 },
+                _headerFont, _standartFont, new Color(0f, 0f, 0f, 0.4f), _viewportWidth, _viewportHeight);
+            canvas.OnObjectChanged += _canvas_OnObjectChanged;
+
+            return canvas;
+        }
+
+        private EndScreen CreateGameOverScreen()
+        {
+            var buttonTex = LoadTexture(ButtonTexture);
+            var menuButton = new Button(buttonTex, _standartFont);
+            menuButton.Text = "[PH] Main menu";
+            menuButton.OnObjectChanged += _button_OnObjectChanged;
+            menuButton.OnClick += (_, _) => SwitchState(new SplashState());
+
+            var canvas = new EndScreen(Resources.Resources.game_over,
+                new[] { menuButton },
+                _headerFont, _standartFont, new Color(0f, 0f, 0f, 0.4f), _viewportWidth, _viewportHeight);
+            canvas.OnObjectChanged += _canvas_OnObjectChanged;
+
+            return canvas;
+        }
+
+        private EndScreen CreateGameCompleteScreen()
+        {
+            var buttonTex = LoadTexture(ButtonTexture);
+            var menuButton = new Button(buttonTex, _standartFont);
+            menuButton.Text = "[PH] Main menu";
+            menuButton.OnObjectChanged += _button_OnObjectChanged;
+            menuButton.OnClick += (_, _) => SwitchState(new SplashState());
+
+            var canvas = new EndScreen(Resources.Resources.game_complete,
+                new[] { menuButton },
+                _headerFont, _standartFont, new Color(0f, 0f, 0f, 0.4f), _viewportWidth, _viewportHeight);
+            canvas.OnObjectChanged += _canvas_OnObjectChanged;
 
             return canvas;
         }
@@ -318,21 +346,26 @@ namespace GuessWordMG.States.Gameplay
             {
                 button.Enabled = true;
             }
+            LinkButtons();
+
+            GC.Collect();
 
             _selectedLetters = new List<char>();
             _tryLeft = NB_TRIES;
             _currentWord = _levelReader.LoadLevel(_levelNb);
-            UpdateUiWord();
 
-            //_pauseScreen.Enabled =
-            //_gameOverScreen.Enabled =
-            _winScreen.Enabled = false;
-            SetCanvas(_letterUI);
+            UpdateUiWord();
+            SetScore(_score);
+            SetTryCount(_tryLeft);
+
+            _winScreen.Enabled = _gameOverScreen.Enabled = false;
+            SetCanvas(_alphabet);
         }
 
         private void SetCanvas(BaseUIElement canvas)
         {
             _canvas = canvas;
+            _canvas.Enabled = true;
             SelectButton(_canvas.Childrens.First(x => x is Button & x.Enabled));
         }
 
@@ -351,6 +384,8 @@ namespace GuessWordMG.States.Gameplay
             var ui = sender as BaseUIElement;
             switch (e)
             {
+                case SplashEvent.SelectRight:
+                case SplashEvent.SelectLeft:
                 case SplashEvent.SelectUp:
                 case SplashEvent.SelectDown:
                     var button = ui.Childrens.First(x => x is Button & x.Enabled);
@@ -365,8 +400,9 @@ namespace GuessWordMG.States.Gameplay
             var letter = button.Text.ToLower(System.Globalization.CultureInfo.InvariantCulture);
 
             button.Enabled = false;
+            var enabledButton = new[] { button.RightButton, button.LeftButton, button.UpButton, button.DownButton }.First(x => x.Enabled);
             LinkButtons();
-            SelectButton(button.RightButton);
+            SelectButton(enabledButton);
 
             CheckSelectedLetter(letter[0]);
         }
@@ -384,19 +420,33 @@ namespace GuessWordMG.States.Gameplay
             var notOpenedLettersNb = _currentWord.Where(x => !_selectedLetters.Contains(x)).Count();
 
             if (notOpenedLettersNb == 0)
-            {
-                ShowWinScreen();
-            }
+                Win();
             else if (_tryLeft <= 0)
+                GameOver();
+        }
+
+        private void Win()
+        {
+            _levelNb++;
+            _score += _tryLeft;
+            SetScore(_score);
+
+            if (_levelNb < _levelReader.Count)
             {
-                //ShowGameOverScreen();
+                _winScreen.SetData(_currentWord, _score, 999, $"{_levelNb}/{_levelReader.Count}");
+                SetCanvas(_winScreen);
+            }
+            else
+            {
+                _gameCompleteScreen.SetData(_currentWord, _score, 999, $"{_levelNb}/{_levelReader.Count}");
+                SetCanvas(_gameCompleteScreen);
             }
         }
 
-        private void ShowWinScreen()
+        private void GameOver()
         {
-            _winScreen.Enabled = true;
-            SetCanvas(_winScreen);
+            _gameOverScreen.SetData(_currentWord, _score, 999, $"{_levelNb}/{_levelReader.Count}");
+            SetCanvas(_gameOverScreen);
         }
 
         private void UpdateUiWord()

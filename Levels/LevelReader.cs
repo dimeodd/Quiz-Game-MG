@@ -18,6 +18,8 @@ namespace GuessWordMG.Levels
         private readonly int _saveSeed;
         private string[] _allWords;
 
+        public int Count => _allWords.Length;
+
         public LevelReader(int seed)
         {
             _saveSeed = seed;

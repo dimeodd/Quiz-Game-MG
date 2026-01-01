@@ -125,6 +125,10 @@
     <value>Continue</value>
     <comment>menu</comment>
   </data>
+  <data name="game_complete" xml:space="preserve">
+    <value>Congratulations!
+     You won!</value>
+  </data>
   <data name="game_over" xml:space="preserve">
     <value>GAME OVER</value>
     <comment>end game screen</comment>

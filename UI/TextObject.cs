@@ -7,7 +7,7 @@ using System.Threading.Tasks;
 
 namespace GuessWordMG.UI
 {
-    internal class TextObject : BaseTextObject
+    public class TextObject : BaseTextObject
     {
         public TextObject(SpriteFont font)
         {
