@@ -15,6 +15,7 @@ namespace GuessWordMG.Engine.Input
 
         public void GetCommands(Action<BaseInputCommand> actOnState)
         {
+
             var keyboardState = Keyboard.GetState();
             foreach (var state in _inputMapper.GetKeyboardState(keyboardState))
             {
@@ -34,6 +35,11 @@ namespace GuessWordMG.Engine.Input
             }
 
             _inputMapper.UpdateTemp(keyboardState, mouseState, gamepadState);
+        }
+
+        internal void Update(GameTime gameTime)
+        {
+            _inputMapper.Update(gameTime);
         }
     }
 }

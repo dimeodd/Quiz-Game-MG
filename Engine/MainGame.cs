@@ -1,6 +1,7 @@
 ﻿using GuessWordMG.Engine.States;
 using Microsoft.Xna.Framework;
 using Microsoft.Xna.Framework.Graphics;
+using System;
 
 namespace GuessWordMG.Engine
 {
@@ -24,6 +25,7 @@ namespace GuessWordMG.Engine
         public MainGame(int screenWidth, int screenHeight, BaseGameState firstState)
         {
             Instance = this;
+
             Content.RootDirectory = "Content";
             graphics = new GraphicsDeviceManager(this);
 
@@ -36,10 +38,12 @@ namespace GuessWordMG.Engine
 
         protected override void Initialize()
         {
+            IsFixedTimeStep = true;
+            TargetElapsedTime = TimeSpan.FromMilliseconds(1000f / 30);
+            graphics.SynchronizeWithVerticalRetrace = true;
+            graphics.IsFullScreen = false;
             graphics.PreferredBackBufferWidth = _designedResolutionWidth;
             graphics.PreferredBackBufferHeight = _designedResolutionHeight;
-            graphics.IsFullScreen = false;
-            graphics.SynchronizeWithVerticalRetrace = false;
             graphics.ApplyChanges();
 
             _renderTarget = new RenderTarget2D(graphics.GraphicsDevice, _designedResolutionWidth, _designedResolutionHeight, false,
@@ -136,7 +140,6 @@ namespace GuessWordMG.Engine
 
         protected override void Update(GameTime gameTime)
         {
-            _currentGameState.HandleInput(gameTime);
             _currentGameState.Update(gameTime);
 
             base.Update(gameTime);

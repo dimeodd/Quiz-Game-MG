@@ -16,10 +16,7 @@ public static class Program
     {
         using (var game = new MainGame(WIDTH, HEIGHT, new SplashState()))
         {
-            //game.IsFixedTimeStep = true;
-            //game.TargetElapsedTime = TimeSpan.FromMilliseconds(1000f / 30);
             game.Run();
-
         }
     }
 }

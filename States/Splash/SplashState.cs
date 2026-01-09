@@ -22,6 +22,7 @@ namespace GuessWordMG.States.Splash
     {
         private const string ButtonTexture = "images/button1";
         private const string MenuFontName = "fonts/menuFont";
+        private const string BackgroundTexture = "images/background";
 
         private SpriteFont _standartFont;
 
@@ -35,6 +36,10 @@ namespace GuessWordMG.States.Splash
 
         public override void LoadContent()
         {
+            var bgTexture = new Background(LoadTexture(BackgroundTexture));
+            bgTexture.Position = new Vector2(-0.25f, -0.25f);
+            AddGameObject(bgTexture);
+
             _standartFont = LoadFont(MenuFontName);
 
             var saveManager = SaveManager.Instance;

@@ -45,7 +45,11 @@ namespace GuessWordMG.Engine.States
 
         public void Update(GameTime gameTime)
         {
+            InputManager.Update(gameTime);
+            HandleInput(gameTime);
+
             UpdateGameState(gameTime);
+
             _soundManager.PlaySoundtrack();
         }
 

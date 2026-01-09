@@ -14,22 +14,22 @@ namespace GuessWordMG.UI
         public override IEnumerable<BaseInputCommand> GetGamepadState(GamePadState state)
         {
             var commands = new List<BaseInputCommand>();
-            if (IsPressed(state, Buttons.DPadUp))
+            if (IsRepeatPress(state, Buttons.DPadUp))
             {
                 commands.Add(new UICommand.MoveUp());
             }
 
-            if (IsPressed(state, Buttons.DPadDown))
+            if (IsRepeatPress(state, Buttons.DPadDown))
             {
                 commands.Add(new UICommand.MoveDown());
             }
 
-            if (IsPressed(state, Buttons.DPadLeft))
+            if (IsRepeatPress(state, Buttons.DPadLeft))
             {
                 commands.Add(new UICommand.MoveLeft());
             }
 
-            if (IsPressed(state, Buttons.DPadRight))
+            if (IsRepeatPress(state, Buttons.DPadRight))
             {
                 commands.Add(new UICommand.MoveRight());
             }
@@ -38,7 +38,6 @@ namespace GuessWordMG.UI
             {
                 commands.Add(new UICommand.Accept());
             }
-
             return commands;
         }
 
@@ -46,22 +45,22 @@ namespace GuessWordMG.UI
         {
             var commands = new List<BaseInputCommand>();
 
-            if (IsPressed(state, Keys.Up))
+            if (IsRepeatPress(state, Keys.Up))
             {
                 commands.Add(new UICommand.MoveUp());
             }
 
-            if (IsPressed(state, Keys.Down))
+            if (IsRepeatPress(state, Keys.Down))
             {
                 commands.Add(new UICommand.MoveDown());
             }
 
-            if (IsPressed(state, Keys.Left))
+            if (IsRepeatPress(state, Keys.Left))
             {
                 commands.Add(new UICommand.MoveLeft());
             }
 
-            if (IsPressed(state, Keys.Right))
+            if (IsRepeatPress(state, Keys.Right))
             {
                 commands.Add(new UICommand.MoveRight());
             }
