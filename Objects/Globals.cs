@@ -8,7 +8,8 @@ namespace GuessWordMG.Objects
 {
     internal class Globals
     {
-        public static TimeSpan PrimaryButtonPressTimer { get; } = TimeSpan.FromSeconds(0.4f);
-        public static TimeSpan RepeatTimer { get; } = TimeSpan.FromSeconds(0.1f);
+        public static TimeSpan InputRepeatDelay { get; } = TimeSpan.FromSeconds(0.4f);
+        public static TimeSpan InputRepeatInterval { get; } = TimeSpan.FromSeconds(0.1f);
+        public static float StickDeadZone { get; } = 0.1f;
     }
 }

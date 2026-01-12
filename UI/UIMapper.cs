@@ -14,24 +14,33 @@ namespace GuessWordMG.UI
         public override IEnumerable<BaseInputCommand> GetGamepadState(GamePadState state)
         {
             var commands = new List<BaseInputCommand>();
-            if (IsRepeatPress(state, Buttons.DPadUp))
+            if (IsRepeatPress(state, Buttons.DPadUp)
+                || IsRepeatPress(state, DigitalStick.Up))
             {
                 commands.Add(new UICommand.MoveUp());
             }
 
-            if (IsRepeatPress(state, Buttons.DPadDown))
+            if (IsRepeatPress(state, Buttons.DPadDown)
+                || IsRepeatPress(state, DigitalStick.Down))
             {
                 commands.Add(new UICommand.MoveDown());
             }
 
-            if (IsRepeatPress(state, Buttons.DPadLeft))
+            if (IsRepeatPress(state, Buttons.DPadLeft)
+                || IsRepeatPress(state, DigitalStick.Left))
             {
                 commands.Add(new UICommand.MoveLeft());
             }
 
-            if (IsRepeatPress(state, Buttons.DPadRight))
+            if (IsRepeatPress(state, Buttons.DPadRight)
+                || IsRepeatPress(state, DigitalStick.Right))
             {
                 commands.Add(new UICommand.MoveRight());
+            }
+
+            if (IsPressed(state, Buttons.Back))
+            {
+                commands.Add(new UICommand.Back());
             }
 
             if (IsPressed(state, Buttons.A))
